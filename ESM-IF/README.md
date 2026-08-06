@@ -48,6 +48,33 @@ Training and validation cover 36,298 and 2,552 unique entries respectively (~20G
 
 The provided CSV files define the training/validation split during training, so no manual splitting is required. However, if you prefer to separate the PDB files into training and validation directories, follow the provided CSV splits.
 
+## Pretrained FPA Checkpoint (Optional)
+
+If you only want to reproduce the evaluation results or run inference, download the released FPA checkpoint:
+
+```bash
+cd <repo_root>/ESM-IF
+
+hf download yinghuayao/FPA-model \
+  esm-if_fpa_checkpoint.pt \
+  --local-dir checkpoints
+```
+
+The checkpoint will be saved as:
+
+```
+checkpoints/
+└── esm-if_fpa_checkpoint.pt
+```
+
+You can then set
+
+```bash
+MODEL_PATH="checkpoints/esm-if_fpa_checkpoint.pt"
+```
+
+in `scripts/evaluate.sh` or `scripts/inference.sh`.
+
 ## FPA Fine-Tuning
 
 Open `scripts/train.sh` and set `--train_pdb_paths` and `--val_pdb_paths` to the directories where you placed the training PDB files. The remaining hyperparameters reproduce the setting reported in the paper. Then run:
