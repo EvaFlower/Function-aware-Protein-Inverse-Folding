@@ -10,7 +10,7 @@ This repository hosts implementations of preference alignment for function-aware
 ## Repository Structure
 
 - ProteinMPNN implementation: [ProteinMPNN/README.md](ProteinMPNN/README.md)
-- ESM-IF implementation.
+- ESM-IF implementation: [ESM-IF/README.md](ESM-IF/README.md)
 
 ## How To Use This Repository
 
